@@ -149,6 +149,8 @@ body {
     cursor: pointer;
     color: #111827;
     margin-right: 15px;
+    z-index: 2001;
+    position: relative;
 }
 
 /* --- Advanced Mega Menu Redesign --- */
@@ -378,7 +380,7 @@ body {
     border-radius: 12px;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
     margin-top: 10px;
-    z-index: 1000;
+    z-index: 3000;
     max-height: 400px;
     overflow-y: auto;
     display: none;
@@ -1832,7 +1834,27 @@ footer .space-y-4 li+li {
         transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         box-shadow: 4px 0 24px rgba(0, 0, 0, 0.1);
         overflow-y: auto;
-        z-index: 1999;
+        overflow-y: auto;
+        z-index: 2100;
+    }
+
+    .nav-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        z-index: 2050;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+    }
+
+    .nav-backdrop.active {
+        opacity: 1;
+        visibility: visible;
     }
 
     .nav-links.active {
@@ -1906,12 +1928,18 @@ footer .space-y-4 li+li {
         position: absolute;
         top: 100%;
         right: 0;
-        width: 280px;
+        width: calc(100vw - 40px);
+        max-width: 320px;
         background: white;
         padding: 15px;
         box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
         border-radius: 12px;
         margin-top: 15px;
+    }
+
+    .search-results-dropdown {
+        width: calc(100vw - 40px);
+        max-width: 320px;
     }
 
     .search-input-group.active input {

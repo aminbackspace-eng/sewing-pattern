@@ -70,9 +70,10 @@ require_once dirname(__DIR__) . '/includes/functions.php';
             </div>
 
             <!-- Mobile Toggle -->
-            <button class="mobile-toggle" id="mobile-nav-toggle"
-                style="display: none; background: none; border: none; font-size: 1.5rem; color: #111827; cursor: pointer; margin-left: 15px;">
+            <button class="mobile-toggle" id="mobile-nav-toggle">
                 <i class="fas fa-bars"></i>
             </button>
         </div>
+        <!-- Mobile Backdrop -->
+        <div class="nav-backdrop" id="nav-backdrop"></div>
     </nav>

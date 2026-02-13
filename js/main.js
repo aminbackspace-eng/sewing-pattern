@@ -8,23 +8,25 @@ let globalPatterns = [];
 
 // Initialize
 document.addEventListener('DOMContentLoaded', async () => {
+    initMobileNav();
     await fetchPatterns();
     initSearch();
     renderFeaturedProducts();
     initAnimations();
     initHeaderScroll();
-    initMobileNav();
 });
 
 function initMobileNav() {
     const toggle = document.getElementById('mobile-nav-toggle');
     const nav = document.querySelector('.nav-links');
+    const backdrop = document.getElementById('nav-backdrop');
     const hasMegaItems = document.querySelectorAll('.has-mega');
 
     if (!toggle || !nav) return;
 
     toggle.addEventListener('click', () => {
         nav.classList.toggle('active');
+        if (backdrop) backdrop.classList.toggle('active');
         toggle.querySelector('i').classList.toggle('fa-bars');
         toggle.querySelector('i').classList.toggle('fa-times');
     });
@@ -55,10 +57,31 @@ function initMobileNav() {
         });
     });
 
+    // Mobile Search Toggle
+    const searchGroup = document.querySelector('.search-input-group');
+    const searchIcon = document.querySelector('.search-icon');
+
+    if (searchIcon && searchGroup) {
+        searchIcon.addEventListener('click', (e) => {
+            if (window.innerWidth <= 992) {
+                e.stopPropagation();
+                searchGroup.classList.toggle('active');
+                if (searchGroup.classList.contains('active')) {
+                    searchGroup.querySelector('input').focus();
+                }
+            }
+        });
+    }
+
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
-        if (!nav.contains(e.target) && !toggle.contains(e.target) && nav.classList.contains('active')) {
+        const isClickInsideNav = nav.contains(e.target);
+        const isClickOnToggle = toggle.contains(e.target);
+        const isClickOnBackdrop = backdrop && backdrop.contains(e.target);
+
+        if ((isClickOnBackdrop || (!isClickInsideNav && !isClickOnToggle)) && nav.classList.contains('active')) {
             nav.classList.remove('active');
+            if (backdrop) backdrop.classList.remove('active');
             toggle.querySelector('i').classList.add('fa-bars');
             toggle.querySelector('i').classList.remove('fa-times');
 
@@ -68,6 +91,11 @@ function initMobileNav() {
                 const chevron = item.querySelector('i.fa-chevron-down');
                 if (chevron) chevron.style.transform = 'rotate(0deg)';
             });
+        }
+
+        // Close search when clicking outside
+        if (searchGroup && !searchGroup.contains(e.target) && searchGroup.classList.contains('active')) {
+            searchGroup.classList.remove('active');
         }
     });
 }
